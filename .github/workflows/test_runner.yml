@@ -8,5 +8,5 @@ jobs:
     runs-on: xcode-27
 
     steps:
-      - name: Test
-        run: echo "GitHub Runner Working!"
+      - name: Install Project Dependencies
+        run: bundle install
