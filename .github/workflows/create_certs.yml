@@ -44,8 +44,19 @@ jobs:
           fi
 
       # Install project dependencies
-      - name: Install Project Dependencies
-        run: bundle install
+   - name: Checkout Repo
+  uses: actions/checkout@v5
+
+- name: Setup Ruby and Bundler
+  uses: ruby/setup-ruby@v1
+  with:
+    ruby-version: '3.3'
+    bundler-cache: true
+
+- name: Verify Ruby and Bundler
+  run: |
+    ruby --version
+    bundle --version
 
       # Sync the GitHub runner clock with the Windows time server (workaround as suggested in https://github.com/actions/runner/issues/2996)
       - name: Sync clock
