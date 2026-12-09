@@ -44,14 +44,8 @@ jobs:
           fi
 
       # Install project dependencies
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-        ruby-version: '3.3'
-        bundler-cache: false
-- name: Install Project Dependencies
-  run: bundle install
-      
+      - name: Install Project Dependencies
+        run: bundle install
 
       # Sync the GitHub runner clock with the Windows time server (workaround as suggested in https://github.com/actions/runner/issues/2996)
       - name: Sync clock
